@@ -5,8 +5,9 @@ import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import AboutCompany from './pages/AboutCompany';
 import Booking from './pages/Booking';
+import Offer from './pages/Offer';
 
-type Page = 'home' | 'about' | 'company' | 'booking';
+type Page = 'home' | 'about' | 'company' | 'booking' | 'offer';
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
@@ -30,8 +31,9 @@ function App() {
         {currentPage === 'about' && <AboutUs onNavigate={handleNavigate} />}
         {currentPage === 'company' && <AboutCompany onNavigate={handleNavigate} />}
         {currentPage === 'booking' && <Booking preselectedSpecialistId={selectedSpecialistId} />}
+        {currentPage === 'offer' && <Offer onNavigate={handleNavigate} />}
       </main>
-      <Footer />
+      <Footer onNavigate={handleNavigate} />
     </div>
   );
 }

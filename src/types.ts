@@ -2,10 +2,14 @@ export interface Specialist {
   id: string;
   name: string;
   title: string;
+  experience: string;
   location: string;
+  specialties: string[];
   description: string;
   fullBio: string;
   imageUrl: string;
+  isAnonymous?: boolean;
+  photoStatus?: 'real' | 'placeholder';
 }
 
 export interface BookingFormData {

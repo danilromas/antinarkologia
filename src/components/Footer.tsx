@@ -1,6 +1,10 @@
-import { Mail, Phone, Lock, Shield } from 'lucide-react';
+import { Mail, Phone, Lock, Shield, FileText } from 'lucide-react';
 
-export default function Footer() {
+interface FooterProps {
+  onNavigate?: (page: string) => void;
+}
+
+export default function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -11,8 +15,27 @@ export default function Footer() {
               <span className="text-xl font-semibold text-white">АНТИНаркология</span>
             </div>
             <p className="text-sm text-gray-400">
-              Профессиональная помощь без стигмы и бюрократии. Конфиденциально и уважительно.
+              Информационно-консультационный проект. Не клиника и не медицинская услуга.
             </p>
+            <div className="mt-4">
+              {onNavigate ? (
+                <button
+                  onClick={() => onNavigate('offer')}
+                  className="inline-flex items-center text-sm text-blue-300 hover:text-blue-200 transition-colors"
+                >
+                  <FileText className="w-4 h-4 mr-2" />
+                  Договор-оферта
+                </button>
+              ) : (
+                <a
+                  href="/docs/offer.docx"
+                  className="inline-flex items-center text-sm text-blue-300 hover:text-blue-200 transition-colors"
+                >
+                  <FileText className="w-4 h-4 mr-2" />
+                  Договор-оферта
+                </a>
+              )}
+            </div>
           </div>
 
           <div>
@@ -22,9 +45,9 @@ export default function Footer() {
                 <Mail className="w-4 h-4" />
                 <span>info@antinarkologiya.ru</span>
               </a>
-              <a href="tel:+7XXXXXXXXXX" className="flex items-center space-x-2 text-sm hover:text-blue-400 transition-colors">
+              <a href="tel:+79787261058" className="flex items-center space-x-2 text-sm hover:text-blue-400 transition-colors">
                 <Phone className="w-4 h-4" />
-                <span>+7 (XXX) XXX-XX-XX</span>
+                <span>+7 978 726 1058</span>
               </a>
             </div>
           </div>
@@ -37,11 +60,11 @@ export default function Footer() {
                   <Lock className="w-4 h-4" />
                   <span>Конфиденциально ли?</span>
                 </p>
-                <p className="text-gray-400 ml-6">Да, 100%. Ваши данные защищены.</p>
+                <p className="text-gray-400 ml-6">Да. Анонимность и защита данных — приоритет.</p>
               </div>
               <div>
-                <p className="font-medium text-white">Формат консультаций?</p>
-                <p className="text-gray-400">Онлайн-созвоны в удобное время.</p>
+                <p className="font-medium text-white">Что важно юридически?</p>
+                <p className="text-gray-400">Проект не ставит диагноз и не назначает лечение.</p>
               </div>
             </div>
           </div>

@@ -13,6 +13,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
     { id: 'home', label: 'Главная' },
     { id: 'about', label: 'О нас' },
     { id: 'company', label: 'О компании' },
+    { id: 'offer', label: 'Оферта' },
     { id: 'booking', label: 'Запись' }
   ];
 

@@ -4,32 +4,31 @@ export default function Awards() {
   const achievements = [
     {
       icon: Award,
-      title: 'Сертифицированные специалисты',
-      description:
-        'Участники проекта являются инициаторами и организаторами большинства значимых терапевтических, профилактических, реабилитационных и медикосоциальных проектов в Крыму за последние 20–30 лет'
+      title: 'Специалисты высшей категории',
+      description: 'Команда с большим практическим опытом работы в сложных случаях'
     },
     {
       icon: GraduationCap,
-      title: 'Высшая квалификация',
-      description: 'Врачи высшей категории с многолетним опытом работы в области психиатрии и наркологии'
+      title: 'Международный опыт',
+      description: 'Практика и обмен опытом с коллегами из США, Канады, Австрии и других стран'
     },
     {
       icon: BookOpen,
-      title: 'Научная деятельность',
-      description: 'Авторы научных публикаций и соавторы инновационных методов терапии зависимостей'
+      title: 'Ключевые проекты в Крыму',
+      description: 'Участие во внедрении программ реабилитации и системной помощи'
     },
     {
       icon: TrendingUp,
-      title: 'Постоянное развитие',
-      description: 'Регулярное повышение квалификации и участие в профессиональных конференциях'
+      title: 'Образование и ВОЗ-практики',
+      description: 'Работа в образовательных инициативах и проектах, связанных с подходами ВОЗ'
     }
   ];
 
   const certificates = [
-    { title: 'Сертификат врача-нарколога', year: '2020-2025' },
-    { title: 'Сертификат врача-психиатра', year: '2021-2026' },
-    { title: 'Сертификат психотерапевта', year: '2019-2024' },
-    { title: 'Диплом о профессиональной переподготовке', year: '2018' }
+    { title: 'Документ о профильной квалификации', year: 'по запросу' },
+    { title: 'Подтверждение участия в международных программах', year: 'по запросу' },
+    { title: 'Материалы образовательных проектов', year: 'по запросу' },
+    { title: 'Подтверждения практического опыта', year: 'по запросу' }
   ];
 
   return (
@@ -38,7 +37,7 @@ export default function Awards() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Наши достижения</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Профессионализм, подтвержденный сертификатами, научными работами и результатами
+            Факты, которые укрепляют доверие к проекту и команде
           </p>
         </div>
 
@@ -64,7 +63,7 @@ export default function Awards() {
 
         <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
           <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-            Сертификаты и лицензии
+            Подтверждение компетенций
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {certificates.map((cert, index) => (
@@ -77,13 +76,13 @@ export default function Awards() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">{cert.title}</h4>
-                  <p className="text-sm text-gray-600">Действителен: {cert.year}</p>
+                  <p className="text-sm text-gray-600">Доступно: {cert.year}</p>
                 </div>
               </div>
             ))}
           </div>
           <p className="text-center text-sm text-gray-500 mt-8">
-            Копии сертификатов и дипломов доступны по запросу
+            Подробные подтверждения квалификации предоставляются по запросу
           </p>
           <div className="mt-6 flex justify-center">
             <button className="px-8 py-3 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-md">

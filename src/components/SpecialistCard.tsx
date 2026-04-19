@@ -21,13 +21,32 @@ export default function SpecialistCard({ specialist, onBook, detailed = false }:
         <div className={`p-6 ${detailed ? 'md:w-2/3' : ''}`}>
           <h3 className="text-xl font-semibold text-gray-900 mb-2">{specialist.name}</h3>
           <p className="text-blue-600 font-medium mb-1">{specialist.title}</p>
+          <p className="text-sm text-gray-500 mb-2">{specialist.experience}</p>
           <div className="flex items-center text-gray-600 text-sm mb-4">
             <MapPin className="w-4 h-4 mr-1" />
             <span>{specialist.location}</span>
           </div>
+          <div className="flex flex-wrap gap-2 mb-4">
+            {specialist.specialties.map((item) => (
+              <span key={item} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">
+                {item}
+              </span>
+            ))}
+          </div>
           <p className="text-gray-700 mb-6">
             {detailed ? specialist.fullBio : specialist.description}
           </p>
+          {specialist.isAnonymous && (
+            <p className="text-xs text-gray-500 mb-3">
+              Специалист участвует анонимно. Мы сохраняем конфиденциальность как клиентов, так и команды.
+              Это часть принципа: «сделай доброе дело и пусть об этом никто не узнает».
+            </p>
+          )}
+          {specialist.photoStatus !== 'real' && (
+            <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 mb-4">
+              Фото временное. Для публикации необходимо заменить на реальное фото специалиста.
+            </p>
+          )}
           <button
             onClick={() => onBook(specialist.id)}
             className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors"

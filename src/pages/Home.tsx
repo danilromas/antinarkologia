@@ -1,7 +1,5 @@
-import { Heart, Shield, Users, Video, Lock, UserCheck, Clock, Award as AwardIcon, ArrowRight } from 'lucide-react';
-import heroBg from '../hero-bg.jpg';
+import { CheckCircle2, Shield, Users, Compass, Lock, UserCheck, Clock, ArrowRight } from 'lucide-react';
 import SpecialistCard from '../components/SpecialistCard';
-import Stats from '../components/Stats';
 import Testimonials from '../components/Testimonials';
 import Awards from '../components/Awards';
 import FAQ from '../components/FAQ';
@@ -12,11 +10,26 @@ interface HomeProps {
 }
 
 export default function Home({ onNavigate }: HomeProps) {
+  const services = [
+    'Анонимные консультации',
+    'Проверенные материалы',
+    'Поддержка родственников',
+    'Подбор клиник и специалистов',
+    'Помощь избежать мошенников',
+    'Навигация по ресурсам и сопровождение'
+  ];
+
+  const flow = [
+    'Вы формулируете вопрос',
+    'Получаете ответ специалиста',
+    'Вместе формируем план действий',
+    'При необходимости подключаем сопровождение'
+  ];
+
   return (
     <div className="min-h-screen">
       <section
-        className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroBg})` }}
+        className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 py-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
       >
         <div className="absolute inset-0 bg-grid-white/5 bg-[size:30px_30px]"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20"></div>
@@ -25,58 +38,58 @@ export default function Home({ onNavigate }: HomeProps) {
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <div className="inline-block mb-6">
             <span className="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
-              100% конфиденциально
+              Анонимно и без бюрократии
             </span>
           </div>
           <h1 className="text-4xl sm:text-6xl font-bold text-white mb-6 animate-fade-in leading-tight">
-            Добро пожаловать в<br />АНТИНаркологию
+            АНТИНАРКОЛОГИЯ<br />прямая связь с экспертами
           </h1>
           <p className="text-xl text-blue-100 mb-6 max-w-3xl mx-auto leading-relaxed">
-            Профессиональная помощь.
-            Конфиденциально, уважительно, без бюрократии и риска для ваших прав.
+            Конфиденциально, быстро, без очередей, регистратуры и документов.
           </p>
-          <p className="text-lg text-blue-50 mb-10 max-w-3xl mx-auto leading-relaxed">
-            Моему общению с врачом не нужны посредники, больницы, регистратуры, истории болезни.
-            Мы даём советы, которые могут изменить всё.
+          <p className="text-base text-blue-50 mb-10 max-w-3xl mx-auto leading-relaxed">
+            Мы не клиника и не медицинская организация. Проект создан пациентами для пациентов:
+            информируем, объясняем и помогаем выбрать следующий шаг.
+          </p>
+          <p className="text-sm text-blue-100/90 mb-10 max-w-3xl mx-auto leading-relaxed">
+            Важно: мы не ставим диагноз, не назначаем лечение и не выписываем рецепты. При необходимости направляем к лицензированным специалистам.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={() => onNavigate('booking')}
               className="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl flex items-center justify-center"
             >
-              Записаться на консультацию
+              Получить консультацию
               <ArrowRight className="ml-2 w-5 h-5" />
             </button>
             <button
               onClick={() => onNavigate('about')}
               className="bg-blue-500/20 backdrop-blur-sm text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-500/30 transition-all border-2 border-white/30"
             >
-              Узнать больше
+              Нужна помощь родственнику
             </button>
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Наша миссия</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">О проекте</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Обеспечение беспрепятственного доступа к высококвалифицированным специалистам в области аддиктологии,
-              минуя сложные бюрократические процедуры, а также преодоление стигматизации и дезинформации,
-              связанных с проблемой наркотической зависимости.
+              «АНТИНАРКОЛОГИЯ» — независимый информационно-консультационный проект.
+              Мы помогаем сориентироваться и выйти на лицензированных специалистов.
             </p>
           </div>
 
           <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-10 shadow-lg mb-12 border border-blue-100">
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              Мы — альтернатива официальной наркологии. Получайте квалифицированные советы от экспертов
-              в ситуациях, связанных с наркологией и зависимостями, сохраняя приватность и права.
-              Мы здесь, чтобы поддержать вас в трудную минуту.
+              Мы не лечим и не ставим диагнозы. Наша задача — дать ясную информацию, снизить
+              тревогу и помочь принять безопасное решение.
             </p>
             <p className="text-lg text-gray-700 leading-relaxed">
-              Наш подход основан на принципах уважения, свободы и осознанности. Никакой постановки на учет,
-              никаких ограничений прав — только профессиональная помощь в безопасной среде.
+              Основные принципы: анонимность, отсутствие стигмы, доказательный подход, командная
+              работа специалистов и уважительное отношение к каждому запросу.
             </p>
           </div>
 
@@ -85,29 +98,29 @@ export default function Home({ onNavigate }: HomeProps) {
               <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
                 <Shield className="w-8 h-8 text-white" />
               </div>
-              <h3 className="font-bold text-gray-900 mb-2 text-lg">Конфиденциальность</h3>
-              <p className="text-sm text-gray-600">100% защита данных и полная анонимность</p>
+              <h3 className="font-bold text-gray-900 mb-2 text-lg">Анонимность</h3>
+              <p className="text-sm text-gray-600">Без постановки на учет и передачи данных</p>
             </div>
             <div className="text-center p-8 rounded-xl bg-gradient-to-br from-blue-50 to-white shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
               <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
                 <Users className="w-8 h-8 text-white" />
               </div>
-              <h3 className="font-bold text-gray-900 mb-2 text-lg">Профессионалы</h3>
-              <p className="text-sm text-gray-600">Опытные специалисты с высшей квалификацией</p>
+              <h3 className="font-bold text-gray-900 mb-2 text-lg">Команда</h3>
+              <p className="text-sm text-gray-600">Врачи, психологи, юристы и консультанты</p>
             </div>
             <div className="text-center p-8 rounded-xl bg-gradient-to-br from-blue-50 to-white shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
               <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
-                <Video className="w-8 h-8 text-white" />
+                <Compass className="w-8 h-8 text-white" />
               </div>
-              <h3 className="font-bold text-gray-900 mb-2 text-lg">Онлайн-формат</h3>
-              <p className="text-sm text-gray-600">Удобные созвоны из любой точки мира</p>
+              <h3 className="font-bold text-gray-900 mb-2 text-lg">Навигация</h3>
+              <p className="text-sm text-gray-600">Пошаговый маршрут: что делать дальше</p>
             </div>
             <div className="text-center p-8 rounded-xl bg-gradient-to-br from-blue-50 to-white shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
               <div className="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
-                <Heart className="w-8 h-8 text-white" />
+                <CheckCircle2 className="w-8 h-8 text-white" />
               </div>
               <h3 className="font-bold text-gray-900 mb-2 text-lg">Без стигмы</h3>
-              <p className="text-sm text-gray-600">Уважение, понимание и поддержка</p>
+              <p className="text-sm text-gray-600">Уважительно и без осуждения</p>
             </div>
           </div>
         </div>
@@ -116,9 +129,9 @@ export default function Home({ onNavigate }: HomeProps) {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Почему выбирают нас</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Кому подходит</h2>
             <p className="text-lg text-gray-600">
-              Мы создали безопасное пространство для получения профессиональной помощи
+              Если вы не понимаете, куда идти дальше — начните с консультации
             </p>
           </div>
 
@@ -128,11 +141,11 @@ export default function Home({ onNavigate }: HomeProps) {
                 <div className="bg-blue-100 p-3 rounded-lg mr-4">
                   <Lock className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Никаких записей</h3>
+                <h3 className="text-xl font-bold text-gray-900">Нужна анонимность</h3>
               </div>
               <p className="text-gray-600 leading-relaxed">
-                Ваши данные не попадают в медицинские базы. Никакой постановки на учет,
-                никаких рисков для получения водительских прав или других документов.
+                Конфиденциальность — приоритет. Без регистратуры, лишних документов и
+                бюрократических барьеров.
               </p>
             </div>
 
@@ -141,11 +154,11 @@ export default function Home({ onNavigate }: HomeProps) {
                 <div className="bg-blue-100 p-3 rounded-lg mr-4">
                   <UserCheck className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Индивидуальный подход</h3>
+                <h3 className="text-xl font-bold text-gray-900">Нужен понятный план</h3>
               </div>
               <p className="text-gray-600 leading-relaxed">
-                Каждый случай уникален. Мы подбираем методы работы под ваши конкретные
-                потребности и цели, уважая ваш темп и готовность к изменениям.
+                Разберем ситуацию, приоритеты и риски. После консультации вы понимаете
+                конкретные следующие шаги.
               </p>
             </div>
 
@@ -154,26 +167,111 @@ export default function Home({ onNavigate }: HomeProps) {
                 <div className="bg-blue-100 p-3 rounded-lg mr-4">
                   <Clock className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Гибкий график</h3>
+                <h3 className="text-xl font-bold text-gray-900">Нужна помощь близкому</h3>
               </div>
               <p className="text-gray-600 leading-relaxed">
-                Консультации в удобное для вас время. Онлайн-формат позволяет получить
-                помощь без отрыва от работы и личных дел.
+                Поддержим родственников: как разговаривать, что делать в первую очередь,
+                к кому обращаться безопасно.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <Stats />
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Как это работает</h2>
+            <p className="text-lg text-gray-600">Простая схема без перегрузки</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {flow.map((item, index) => (
+              <div key={item} className="bg-blue-50 border border-blue-100 rounded-xl p-6">
+                <p className="text-sm font-semibold text-blue-600 mb-2">Шаг {index + 1}</p>
+                <p className="text-gray-800">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Услуги</h2>
+            <p className="text-lg text-gray-600">
+              Информационная поддержка и сопровождение, а не лечение
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl p-8 shadow-md">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Информационная консультация</h3>
+              <p className="text-gray-600 mb-4">
+                Вы формулируете вопрос и получаете ответ специалиста. Выходите с пониманием,
+                что делать дальше.
+              </p>
+              <p className="text-blue-700 font-semibold">Стоимость: 1000 руб</p>
+            </div>
+            <div className="bg-white rounded-xl p-8 shadow-md">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Сопровождение</h3>
+              <p className="text-gray-600">
+                Анализ ситуации, план, подбор решений, ведение клиента, контроль и корректировка.
+              </p>
+            </div>
+          </div>
+          <div className="mt-8 bg-white rounded-xl p-8 shadow-md">
+            <h3 className="text-xl font-bold text-gray-900 mb-4">Что предлагает проект</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {services.map((item) => (
+                <p key={item} className="text-gray-700 flex items-start">
+                  <span className="text-blue-600 mr-2">•</span>
+                  {item}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Стоимость</h2>
+            <p className="text-lg text-gray-600">
+              Оплата консультации и сопровождения, не медицинских услуг
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            {[
+              ['Консультация', '1000 руб'],
+              ['Сопровождение 7 дней', '5000 руб'],
+              ['Сопровождение 1 месяц', '20000 руб'],
+              ['Сопровождение 3 месяца', '30000 руб'],
+              ['Сопровождение 5 месяцев', '50000 руб']
+            ].map(([label, price]) => (
+              <div key={label} className="bg-blue-50 rounded-xl p-5 border border-blue-100">
+                <p className="text-sm text-gray-600 mb-2">{label}</p>
+                <p className="text-xl font-bold text-gray-900">{price}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-gray-500 mt-6">
+            Ограничения: мы не ставим диагноз, не назначаем лечение и не выписываем рецепты.
+          </p>
+        </div>
+      </section>
 
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Наши специалисты</h2>
             <p className="text-lg text-gray-600">
-              Команда профессионалов с многолетним опытом и современными подходами
+              Командный подход: врачи, психологи, юристы и консультанты
             </p>
+          </div>
+          <div className="bg-blue-50 border border-blue-100 rounded-xl p-5 text-sm text-gray-700 mb-8">
+            В блоке представлены специалисты с открытыми профилями и подтвержденным опытом.
+            Мы сохраняем конфиденциальность обращений и бережный формат коммуникации.
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {specialists.map(specialist => (
@@ -193,18 +291,40 @@ export default function Home({ onNavigate }: HomeProps) {
 
       <FAQ />
 
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900 text-white">
+        <div className="max-w-5xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-4">Юридическая информация</h2>
+          <p className="text-gray-300 mb-4">
+            Проект не оказывает медицинские услуги, не занимается диагностикой,
+            лечением или профилактикой заболеваний.
+          </p>
+          <p className="text-gray-300 mb-4">
+            Наша деятельность не предполагает вмешательство в организм и использование медицинского оборудования.
+          </p>
+          <p className="text-gray-300 mb-4">
+            Наша помощь носит справочный и информационно-консультационный характер.
+          </p>
+          <p className="text-gray-300 mb-4">
+            Мы не даём персонализированных медицинских рекомендаций или заключений, которые могут быть восприняты как оказание медицинских услуг.
+          </p>
+          <p className="text-gray-300">
+            Мы информируем, объясняем и помогаем сориентироваться. При необходимости
+            направляем к лицензированным специалистам по месту их работы.
+          </p>
+        </div>
+      </section>
+
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-600 to-blue-700">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">Готовы начать изменения?</h2>
+          <h2 className="text-4xl font-bold text-white mb-6">Свяжитесь с нами анонимно</h2>
           <p className="text-xl text-blue-100 mb-10 leading-relaxed">
-            Первый шаг — самый важный. Первая консультация — БЕСПЛАТНО.
-            Запишитесь и получите профессиональную поддержку без осуждения и риска для ваших прав.
+            Опишите ситуацию в удобном формате. Мы ответим и предложим понятный следующий шаг.
           </p>
           <button
             onClick={() => onNavigate('booking')}
             className="bg-white text-blue-600 px-10 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl inline-flex items-center"
           >
-            Записаться на консультацию
+            Оставить запрос
             <ArrowRight className="ml-2 w-5 h-5" />
           </button>
         </div>

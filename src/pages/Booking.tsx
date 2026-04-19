@@ -1,16 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Calendar, Clock, User, Mail, Phone, FileText, Lock, CheckCircle } from 'lucide-react';
-import { specialists } from '../data/specialists';
 import { BookingFormData } from '../types';
 
 interface BookingProps {
   preselectedSpecialistId?: string;
 }
 
-export default function Booking({ preselectedSpecialistId }: BookingProps) {
+const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN as string | undefined;
+const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID as string | undefined;
+
+export default function Booking({ preselectedSpecialistId: _preselectedSpecialistId }: BookingProps) {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState<BookingFormData>({
-    specialistId: preselectedSpecialistId || '',
+    specialistId: '',
     date: '',
     time: '',
     name: '',
@@ -20,13 +22,8 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
     consent: false
   });
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (preselectedSpecialistId) {
-      setFormData(prev => ({ ...prev, specialistId: preselectedSpecialistId }));
-      setStep(2);
-    }
-  }, [preselectedSpecialistId]);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
   const generateTimeSlots = () => {
     const slots = [];
@@ -53,11 +50,48 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
   const timeSlots = generateTimeSlots();
   const availableDates = generateAvailableDates();
 
-  const selectedSpecialist = specialists.find(s => s.id === formData.specialistId);
+  const sendToTelegram = async () => {
+    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+      return;
+    }
 
-  const handleSubmit = (e: React.FormEvent) => {
+    const text = [
+      'Новая заявка с сайта АНТИНАРКОЛОГИЯ',
+      '',
+      `Имя: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Телефон: ${formData.phone || 'не указан'}`,
+      `Дата: ${new Date(formData.date).toLocaleDateString('ru-RU')}`,
+      `Время: ${formData.time}`,
+      `Запрос: ${formData.description || 'не указан'}`
+    ].join('\n');
+
+    const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error('Не удалось отправить заявку в Telegram');
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.consent) {
+    if (formData.consent && formData.date && formData.time) {
+      setSending(true);
+      setSendError(null);
+      try {
+        await sendToTelegram();
+      } catch (error) {
+        setSendError(error instanceof Error ? error.message : 'Ошибка отправки');
+      } finally {
+        setSending(false);
+      }
       setSubmitted(true);
     }
   };
@@ -75,14 +109,15 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
             <div className="bg-blue-50 rounded-lg p-6 mt-6 text-left">
               <h3 className="font-semibold text-gray-900 mb-4">Детали записи:</h3>
               <div className="space-y-2 text-gray-700">
-                <p><strong>Специалист:</strong> {selectedSpecialist?.name}</p>
                 <p><strong>Дата:</strong> {new Date(formData.date).toLocaleDateString('ru-RU')}</p>
                 <p><strong>Время:</strong> {formData.time}</p>
+                <p><strong>Имя:</strong> {formData.name}</p>
                 <p><strong>Email:</strong> {formData.email}</p>
               </div>
             </div>
             <p className="text-sm text-gray-600 mt-6">
-              Письмо с подробностями отправлено на {formData.email}
+              Это информационно-консультационный формат, не медицинская услуга. Если потребуется медицинская помощь,
+              мы подскажем, куда обратиться к лицензированным специалистам по месту их работы.
             </p>
           </div>
         </div>
@@ -96,16 +131,16 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Запись на консультацию</h1>
           <p className="text-lg text-gray-600">
-            Выберите специалиста, удобное время для созвона. Мы позаботимся о остальном.
+            Выберите удобные дату и время, оставьте контакт — мы свяжемся с вами.
           </p>
           <p className="text-sm text-gray-500 mt-2">
-            Консультация онлайн. Все данные строго конфиденциальны.
+            Формат онлайн. Конфиденциально. Не диагностика и не лечение. Мы не назначаем терапию и не выписываем рецепты.
           </p>
         </div>
 
         <div className="flex justify-center mb-8">
           <div className="flex items-center space-x-4">
-            {[1, 2, 3].map(num => (
+            {[1, 2].map(num => (
               <div key={num} className="flex items-center">
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold ${
@@ -116,7 +151,7 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
                 >
                   {num}
                 </div>
-                {num < 3 && (
+                {num < 2 && (
                   <div
                     className={`w-16 h-1 ${
                       step > num ? 'bg-blue-600' : 'bg-gray-300'
@@ -132,52 +167,9 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
           {step === 1 && (
             <div>
               <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-                <User className="w-6 h-6 mr-2 text-blue-600" />
-                Шаг 1: Выберите специалиста
-              </h2>
-              <div className="space-y-4">
-                {specialists.map(specialist => (
-                  <div
-                    key={specialist.id}
-                    onClick={() => {
-                      setFormData({ ...formData, specialistId: specialist.id });
-                      setStep(2);
-                    }}
-                    className={`p-6 border-2 rounded-lg cursor-pointer transition-all hover:border-blue-600 ${
-                      formData.specialistId === specialist.id
-                        ? 'border-blue-600 bg-blue-50'
-                        : 'border-gray-200'
-                    }`}
-                  >
-                    <div className="flex items-start space-x-4">
-                      <img
-                        src={specialist.imageUrl}
-                        alt={specialist.name}
-                        className="w-16 h-16 rounded-full object-cover"
-                      />
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-900">{specialist.name}</h3>
-                        <p className="text-blue-600 text-sm">{specialist.title}</p>
-                        <p className="text-gray-600 text-sm mt-2">{specialist.description}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div>
-              <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
                 <Calendar className="w-6 h-6 mr-2 text-blue-600" />
-                Шаг 2: Выберите дату и время
+                Шаг 1: Выберите дату и время
               </h2>
-              <div className="mb-6">
-                <p className="text-sm text-gray-600 mb-2">
-                  Специалист: <strong>{selectedSpecialist?.name}</strong>
-                </p>
-              </div>
               <div className="space-y-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -227,15 +219,9 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
               </div>
               <div className="flex space-x-4 mt-8">
                 <button
-                  onClick={() => setStep(1)}
-                  className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  Назад
-                </button>
-                <button
-                  onClick={() => setStep(3)}
+                  onClick={() => setStep(2)}
                   disabled={!formData.date || !formData.time}
-                  className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                  className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                 >
                   Далее
                 </button>
@@ -243,11 +229,11 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
             </div>
           )}
 
-          {step === 3 && (
+          {step === 2 && (
             <div>
               <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
                 <FileText className="w-6 h-6 mr-2 text-blue-600" />
-                Шаг 3: Ваши контакты
+                Шаг 2: Контакт для ответа
               </h2>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
@@ -299,14 +285,14 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Краткое описание проблемы
+                    Кратко опишите запрос
                   </label>
                   <textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     rows={4}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
-                    placeholder="Расскажите, с чем вы хотели бы получить помощь..."
+                    placeholder="Опишите ситуацию и вопрос, с которым нужна консультация..."
                   />
                 </div>
                 <div className="bg-blue-50 rounded-lg p-4">
@@ -320,26 +306,31 @@ export default function Booking({ preselectedSpecialistId }: BookingProps) {
                     />
                     <span className="text-sm text-gray-700">
                       <Lock className="w-4 h-4 inline mr-1 text-blue-600" />
-                      Я согласен с условиями конфиденциальности. Понимаю, что мои данные не передаются третьим лицам и используются только для организации консультации.
+                      Я согласен с условиями конфиденциальности. Понимаю, что консультация носит информационный характер и не является медицинской услугой.
                     </span>
                   </label>
                 </div>
                 <div className="flex space-x-4">
                   <button
                     type="button"
-                    onClick={() => setStep(2)}
+                    onClick={() => setStep(1)}
                     className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
                   >
                     Назад
                   </button>
                   <button
                     type="submit"
-                    disabled={!formData.consent}
+                    disabled={!formData.consent || sending}
                     className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                   >
-                    Подтвердить запись
+                    {sending ? 'Отправка...' : 'Отправить заявку'}
                   </button>
                 </div>
+                {sendError && (
+                  <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">
+                    {sendError}. Заявка сохранена локально, но в Telegram не отправлена.
+                  </p>
+                )}
               </form>
             </div>
           )}

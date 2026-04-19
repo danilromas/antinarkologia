@@ -1,4 +1,4 @@
-import { Shield, Users, Video, Award, Target, Brain, Heart, Lightbulb } from 'lucide-react';
+import { Shield, Users, Video, Award, Target } from 'lucide-react';
 import FAQ from '../components/FAQ';
 
 interface AboutUsProps {
@@ -29,26 +29,26 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
     }
   ];
 
-  const methods = [
-    {
-      icon: Brain,
-      title: 'Антикрейвинговая терапия',
-      description: 'Научно обоснованный метод работы с тягой к веществам. Помогает понять механизмы зависимости и научиться управлять желаниями.'
-    },
-    {
-      icon: Lightbulb,
-      title: 'Когнитивно-смысловая терапия',
-      description: 'Инновационный подход, разработанный нашими специалистами. Фокусируется на восстановлении смысла жизни и ценностей.'
-    },
-    {
-      icon: Heart,
-      title: 'Психотерапевтическая поддержка',
-      description: 'Работа с глубинными причинами зависимости, травмами и эмоциональными сложностями.'
-    },
+  const principles = [
     {
       icon: Target,
-      title: 'Индивидуальный план',
-      description: 'Каждый клиент получает персонализированную программу с учетом его особенностей, целей и возможностей.'
+      title: 'Простота доступа',
+      description: 'Прямая связь с экспертами без очередей, регистратуры и лишних документов.'
+    },
+    {
+      icon: Shield,
+      title: 'Анонимность и отсутствие стигмы',
+      description: 'Конфиденциальность — приоритет. Уважительное отношение без осуждения.'
+    },
+    {
+      icon: Users,
+      title: 'Командный подход',
+      description: 'Врачи, психологи, юристы и другие специалисты работают вместе как команда.'
+    },
+    {
+      icon: Award,
+      title: 'Ориентация на доказательную науку',
+      description: 'Мы опираемся на современную научную базу и помогаем отличать реальную помощь от мошенников.'
     }
   ];
 
@@ -73,19 +73,20 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
 
           <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-10 shadow-xl border border-blue-100 mb-12">
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              АНТИНаркология — это пространство для тех, кто ищет помощь без осуждения.
-              Мы избегаем стигмы, риска для прав и ненужной бюрократии. Наша команда помогает
-              справляться с проблемами зависимостей через уважение, свободу и осознанность.
+              «АНТИНАРКОЛОГИЯ» — не медицинская организация и не клиника. Это независимый
+              информационно-консультационный проект, созданный пациентами для пациентов.
+              Наша цель — облегчить доступ к профессионалам (врачам, психологам, юристам и др.)
+              без бюрократических преград.
             </p>
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              В нашей работе мы используем современные методы, такие как антикрейвинговая терапия
-              и когнитивно-смысловая терапия. Эти подходы помогают не только справиться с зависимостью,
-              но и восстановить смысл жизни, вернуть контроль над своими решениями.
+              Мы не занимаемся диагностикой, лечением или профилактикой заболеваний. Мы информируем,
+              объясняем и помогаем сориентироваться: где найти помощь, как понять проблему и какие
+              шаги предпринять. При необходимости направляем к лицензированным специалистам.
             </p>
             <p className="text-lg text-gray-700 leading-relaxed">
-              Мы верим, что каждый человек заслуживает профессиональной помощи без страха перед
-              последствиями. Никакой постановки на учет, никаких ограничений прав — только
-              квалифицированная поддержка в конфиденциальной обстановке.
+              Название «АНТИНАРКОЛОГИЯ» — маркетинговый ход, а не призыв к отрицанию медицины.
+              Мы дополняем существующую систему, давая быстрый и безопасный доступ к информации
+              и экспертному мнению.
             </p>
           </div>
 
@@ -109,15 +110,15 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Наши методы</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Ключевые принципы</h2>
             <p className="text-lg text-gray-600">
-              Современные научно обоснованные подходы к работе с зависимостями
+              То, на чем держится проект
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {methods.map((method, index) => {
-              const Icon = method.icon;
+            {principles.map((item, index) => {
+              const Icon = item.icon;
               return (
                 <div
                   key={index}
@@ -126,8 +127,8 @@ export default function AboutUs({ onNavigate }: AboutUsProps) {
                   <div className="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-xl flex items-center justify-center mb-6 shadow-md">
                     <Icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">{method.title}</h3>
-                  <p className="text-gray-700 leading-relaxed">{method.description}</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                  <p className="text-gray-700 leading-relaxed">{item.description}</p>
                 </div>
               );
             })}
