@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Calendar, Clock, User, Mail, Phone, FileText, Lock, CheckCircle } from 'lucide-react';
 import { BookingFormData } from '../types';
+import { saveBookingRequest } from '../utils/bookingStorage';
 
 interface BookingProps {
   preselectedSpecialistId?: string;
@@ -83,6 +84,7 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.consent && formData.date && formData.time) {
+      saveBookingRequest(formData);
       setSending(true);
       setSendError(null);
       try {

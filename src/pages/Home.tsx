@@ -29,11 +29,10 @@ export default function Home({ onNavigate }: HomeProps) {
   return (
     <div className="min-h-screen">
       <section
-        className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 py-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
+        className="relative bg-blue-500 py-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
       >
         <div className="absolute inset-0 bg-grid-white/5 bg-[size:30px_30px]"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20"></div>
-        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="absolute inset-0 bg-black/40"></div>
 
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <div className="inline-block mb-6">

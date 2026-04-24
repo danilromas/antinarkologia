@@ -22,3 +22,8 @@ export interface BookingFormData {
   description: string;
   consent: boolean;
 }
+
+export interface BookingRequest extends BookingFormData {
+  id: string;
+  createdAt: string;
+}
