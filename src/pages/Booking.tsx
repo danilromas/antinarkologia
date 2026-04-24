@@ -9,6 +9,10 @@ interface BookingProps {
 
 const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN as string | undefined;
 const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID as string | undefined;
+const CONTACT_PHONE = '+7 978 726 1058';
+const TELEGRAM_LINK = 'https://t.me/antinarkologiya';
+const MAX_LINK = 'https://max.ru';
+const SECOND_CONTACT_PHONE = '+7 978 726 10 58';
 
 export default function Booking({ preselectedSpecialistId: _preselectedSpecialistId }: BookingProps) {
   const [step, setStep] = useState(1);
@@ -25,6 +29,17 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'done' | 'error'>('idle');
+  const [paymentData, setPaymentData] = useState({
+    cardNumber: '',
+    expiry: '',
+    cvv: '',
+    holderName: ''
+  });
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [paymentProcessing, setPaymentProcessing] = useState(false);
+  const [paymentComplete, setPaymentComplete] = useState(false);
 
   const generateTimeSlots = () => {
     const slots = [];
@@ -98,6 +113,49 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
     }
   };
 
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_PHONE);
+      setCopyStatus('done');
+    } catch {
+      setCopyStatus('error');
+    }
+  };
+
+  const handleFakePayment = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setPaymentError(null);
+
+    if (
+      paymentData.cardNumber.replace(/\s/g, '').length < 16 ||
+      paymentData.expiry.length < 5 ||
+      paymentData.cvv.length < 3 ||
+      paymentData.holderName.trim().length < 2
+    ) {
+      setPaymentError('Пожалуйста, заполните данные карты корректно.');
+      return;
+    }
+
+    setPaymentProcessing(true);
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    setPaymentProcessing(false);
+    setPaymentComplete(true);
+  };
+
+  const handlePaymentModalOpen = () => {
+    setPaymentModalOpen(true);
+    setCopyStatus('idle');
+    setPaymentError(null);
+    setPaymentProcessing(false);
+    setPaymentComplete(false);
+    setPaymentData({
+      cardNumber: '',
+      expiry: '',
+      cvv: '',
+      holderName: ''
+    });
+  };
+
   if (submitted) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white py-20 px-4 sm:px-6 lg:px-8">
@@ -121,8 +179,181 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
               Это информационно-консультационный формат, не медицинская услуга. Если потребуется медицинская помощь,
               мы подскажем, куда обратиться к лицензированным специалистам по месту их работы.
             </p>
+            <button
+              type="button"
+              onClick={handlePaymentModalOpen}
+              className="mt-6 w-full sm:w-auto px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            >
+              Оплатить
+            </button>
           </div>
         </div>
+
+        {paymentModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+            <div
+              className="absolute inset-0 bg-black/50"
+              onClick={() => setPaymentModalOpen(false)}
+            />
+            <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 text-left">
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">Оплата</h2>
+              {!paymentComplete && (
+                <>
+                  <p className="text-gray-700 mb-6">
+                    Введите данные карты для подтверждения оплаты.
+                    <br />
+                    Это демонстрационный режим без списания средств.
+                  </p>
+
+                  <form onSubmit={handleFakePayment} className="space-y-4">
+                    <div>
+                      <label className="block text-sm text-gray-500 mb-2">Номер карты</label>
+                      <input
+                        type="text"
+                        value={paymentData.cardNumber}
+                        onChange={(e) => setPaymentData({ ...paymentData, cardNumber: e.target.value })}
+                        placeholder="0000 0000 0000 0000"
+                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                        required
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-sm text-gray-500 mb-2">Срок действия</label>
+                        <input
+                          type="text"
+                          value={paymentData.expiry}
+                          onChange={(e) => setPaymentData({ ...paymentData, expiry: e.target.value })}
+                          placeholder="MM/YY"
+                          className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm text-gray-500 mb-2">CVV</label>
+                        <input
+                          type="password"
+                          value={paymentData.cvv}
+                          onChange={(e) => setPaymentData({ ...paymentData, cvv: e.target.value })}
+                          placeholder="***"
+                          className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm text-gray-500 mb-2">Имя держателя карты</label>
+                      <input
+                        type="text"
+                        value={paymentData.holderName}
+                        onChange={(e) => setPaymentData({ ...paymentData, holderName: e.target.value })}
+                        placeholder="IVAN IVANOV"
+                        className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                        required
+                      />
+                    </div>
+
+                    {paymentError && (
+                      <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">
+                        {paymentError}
+                      </p>
+                    )}
+
+                    <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                      <button
+                        type="submit"
+                        disabled={paymentProcessing}
+                        className="px-5 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors disabled:bg-blue-300"
+                      >
+                        {paymentProcessing ? 'Подтверждаем оплату...' : 'Подтвердить оплату'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentModalOpen(false)}
+                        className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
+                      >
+                        Закрыть
+                      </button>
+                    </div>
+                  </form>
+                </>
+              )}
+
+              {paymentComplete && (
+                <>
+                  <p className="text-green-700 bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                    Оплата успешно подтверждена.
+                  </p>
+                  <p className="text-gray-700 mb-6">
+                    Для завершения записи свяжитесь с нами любым удобным способом:
+                  </p>
+
+                  <div className="space-y-4">
+                    <div>
+                      <p className="text-sm text-gray-500 mb-2">Телефоны</p>
+                      <div className="flex flex-col gap-1">
+                        <a href="tel:+79787261058" className="text-blue-700 font-semibold hover:text-blue-800">
+                          {CONTACT_PHONE}
+                        </a>
+                        <a href="tel:+79787261058" className="text-blue-700 font-semibold hover:text-blue-800">
+                          {SECOND_CONTACT_PHONE}
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-500 mb-2">Telegram</p>
+                      <a
+                        href={TELEGRAM_LINK}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-blue-700 font-semibold hover:text-blue-800"
+                      >
+                        Написать в Telegram
+                      </a>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-500 mb-2">MAX</p>
+                      <a
+                        href={MAX_LINK}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-blue-700 font-semibold hover:text-blue-800"
+                      >
+                        Связаться через MAX
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="button"
+                      onClick={handleCopyPhone}
+                      className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
+                    >
+                      Скопировать номер
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentModalOpen(false)}
+                      className="px-5 py-2.5 rounded-lg bg-gray-900 text-white hover:bg-gray-800 transition-colors"
+                    >
+                      Закрыть
+                    </button>
+                  </div>
+
+                  {copyStatus === 'done' && (
+                    <p className="mt-3 text-sm text-green-700">Номер скопирован</p>
+                  )}
+                  {copyStatus === 'error' && (
+                    <p className="mt-3 text-sm text-amber-700">
+                      Не удалось скопировать автоматически, пожалуйста скопируйте вручную.
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
