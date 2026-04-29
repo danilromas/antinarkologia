@@ -470,3 +470,64 @@ on conflict (key, locale)
 do update set
   value = excluded.value,
   updated_at = now();
+
+-- =========================
+-- Client cabinet (accounts)
+-- =========================
+
+create table if not exists client_accounts (
+  id text primary key,
+  email text not null unique,
+  password_salt text not null,
+  password_hash text not null,
+  full_name text,
+  phone text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists client_accounts_email_idx on client_accounts (email);
+
+alter table booking_requests
+  add column if not exists card_last4 text;
+
+-- Seed UI texts for client cabinet + booking password
+insert into site_texts (key, locale, value)
+values
+  ('cabinet.login.title', 'ru', 'Личный кабинет'),
+  ('cabinet.login.subtitle', 'ru', 'Войдите, чтобы посмотреть ваши заявки и оплату'),
+  ('cabinet.login.email_label', 'ru', 'Email'),
+  ('cabinet.login.email_placeholder', 'ru', 'your@email.com'),
+  ('cabinet.login.password_label', 'ru', 'Пароль'),
+  ('cabinet.login.password_placeholder', 'ru', 'Введите пароль'),
+  ('cabinet.login.button', 'ru', 'Войти'),
+  ('cabinet.login.error', 'ru', 'Неверный email или пароль'),
+
+  ('cabinet.nav.profile', 'ru', 'Личные данные'),
+  ('cabinet.nav.bookings', 'ru', 'Мои заявки'),
+  ('cabinet.nav.payments', 'ru', 'Оплаты'),
+
+  ('cabinet.profile.full_name_label', 'ru', 'Имя'),
+  ('cabinet.profile.phone_label', 'ru', 'Телефон'),
+  ('cabinet.profile.save_button', 'ru', 'Сохранить'),
+
+  ('cabinet.bookings.empty_state', 'ru', 'Пока нет заявок'),
+
+  ('cabinet.payment.status.unpaid', 'ru', 'Не оплачено'),
+  ('cabinet.payment.status.paid', 'ru', 'Оплачено'),
+
+  -- booking step2 account password
+  ('booking.form.account_password', 'ru', 'Пароль для кабинета *'),
+  ('booking.form.account_password_confirm', 'ru', 'Повторите пароль *'),
+  ('booking.form.account_password_placeholder', 'ru', 'Введите пароль'),
+  ('booking.form.account_password_confirm_placeholder', 'ru', 'Повторите пароль'),
+
+  ('booking.error.account_password_mismatch', 'ru', 'Пароли не совпадают.'),
+  ('booking.error.account_password_invalid', 'ru', 'Пароль слишком короткий. Минимум 6 символов.'),
+  ('booking.error.account_exists_wrong_password', 'ru', 'Такой email уже зарегистрирован, но пароль неверный.'),
+  ('cabinet.payments.empty_state', 'ru', 'Пока нет оплат'),
+  ('header.nav.cabinet', 'ru', 'Кабинет')
+on conflict (key, locale)
+do update set
+  value = excluded.value,
+  updated_at = now();

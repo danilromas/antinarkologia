@@ -7,9 +7,10 @@ import AboutCompany from './pages/AboutCompany';
 import Booking from './pages/Booking';
 import Offer from './pages/Offer';
 import Admin from './pages/Admin';
+import Cabinet from './pages/Cabinet';
 import { useSiteTexts } from './lib/siteTexts';
 
-type Page = 'home' | 'about' | 'company' | 'booking' | 'offer' | 'admin';
+type Page = 'home' | 'about' | 'company' | 'booking' | 'offer' | 'admin' | 'cabinet';
 
 function App() {
   const { editMode, setEditMode, canEdit, authorizeEdit } = useSiteTexts();
@@ -63,6 +64,7 @@ function App() {
         {currentPage === 'booking' && <Booking preselectedSpecialistId={selectedSpecialistId} />}
         {currentPage === 'offer' && <Offer onNavigate={handleNavigate} />}
         {currentPage === 'admin' && <Admin />}
+        {currentPage === 'cabinet' && <Cabinet />}
       </main>
       <Footer onNavigate={handleNavigate} />
       {showEditControls && (

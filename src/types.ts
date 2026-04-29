@@ -21,6 +21,7 @@ export interface BookingFormData {
   phone: string;
   description: string;
   consent: boolean;
+  accountPassword?: string;
 }
 
 export interface BookingRequest extends BookingFormData {
@@ -28,4 +29,5 @@ export interface BookingRequest extends BookingFormData {
   createdAt: string;
   status?: 'new' | 'in_progress' | 'completed' | 'cancelled';
   paymentStatus?: 'unpaid' | 'paid';
+  cardLast4?: string;
 }

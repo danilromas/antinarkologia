@@ -16,6 +16,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
     { id: 'company', key: 'header.nav.company', fallback: 'О компании' },
     { id: 'offer', key: 'header.nav.offer', fallback: 'Оферта' },
     { id: 'booking', key: 'header.nav.booking', fallback: 'Запись' },
+    { id: 'cabinet', key: 'header.nav.cabinet', fallback: 'Кабинет' },
     { id: 'admin', key: 'header.nav.admin', fallback: 'Админ' }
   ];
 

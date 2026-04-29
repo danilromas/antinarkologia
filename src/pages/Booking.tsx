@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Calendar, Clock, User, Mail, Phone, FileText, Lock, CheckCircle } from 'lucide-react';
 import { BookingFormData } from '../types';
-import { saveBookingRequest } from '../utils/bookingStorage';
 import { useSiteTexts } from '../lib/siteTexts';
 import EditableText from '../components/EditableText';
 import { createNeonBooking } from '../lib/neonBookings';
+import { ensureClientAccount } from '../lib/neonClients';
+import { updateNeonBookingCardLast4 } from '../lib/neonBookings';
 
 interface BookingProps {
   preselectedSpecialistId?: string;
@@ -28,13 +29,15 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
     email: '',
     phone: '',
     description: '',
-    consent: false
+    consent: false,
+    accountPassword: ''
   });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'done' | 'error'>('idle');
+  const [accountPasswordConfirm, setAccountPasswordConfirm] = useState('');
   const [paymentData, setPaymentData] = useState({
     cardNumber: '',
     expiry: '',
@@ -44,6 +47,7 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [paymentProcessing, setPaymentProcessing] = useState(false);
   const [paymentComplete, setPaymentComplete] = useState(false);
+  const [createdBookingId, setCreatedBookingId] = useState<string | null>(null);
 
   const generateTimeSlots = () => {
     const slots = [];
@@ -103,18 +107,44 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.consent && formData.date && formData.time) {
-      saveBookingRequest(formData);
+      const password = formData.accountPassword ?? '';
+      if (password.length < 6) {
+        setSendError(t('booking.error.account_password_invalid', 'Пароль слишком короткий. Минимум 6 символов.'));
+        return;
+      }
+      if (password !== accountPasswordConfirm) {
+        setSendError(t('booking.error.account_password_mismatch', 'Пароли не совпадают.'));
+        return;
+      }
+
+      const normalizedEmail = formData.email.trim().toLowerCase();
+      const bookingFormData: BookingFormData = { ...formData, email: normalizedEmail };
+
       setSending(true);
       setSendError(null);
+      let createdId: string | null = null;
       try {
-        await createNeonBooking(formData);
+        await ensureClientAccount({
+          email: bookingFormData.email,
+          password,
+          fullName: bookingFormData.name,
+          phone: bookingFormData.phone
+        });
+
+        const created = await createNeonBooking(bookingFormData);
+        createdId = created.id;
+        setCreatedBookingId(createdId);
         await sendToTelegram();
       } catch (error) {
-        setSendError(error instanceof Error ? error.message : t('booking.error.send_default', 'Ошибка отправки'));
+        if (error instanceof Error && error.message === 'INVALID_PASSWORD') {
+          setSendError(t('booking.error.account_exists_wrong_password', 'Такой email уже зарегистрирован, но пароль неверный.'));
+        } else {
+          setSendError(error instanceof Error ? error.message : t('booking.error.send_default', 'Ошибка отправки'));
+        }
       } finally {
         setSending(false);
       }
-      setSubmitted(true);
+      setSubmitted(createdId !== null);
     }
   };
 
@@ -144,6 +174,12 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
     setPaymentProcessing(true);
     await new Promise((resolve) => setTimeout(resolve, 1200));
     setPaymentProcessing(false);
+
+    if (createdBookingId) {
+      const digits = paymentData.cardNumber.replace(/\s/g, '');
+      const last4 = digits.slice(-4);
+      await updateNeonBookingCardLast4(createdBookingId, last4);
+    }
     setPaymentComplete(true);
   };
 
@@ -530,6 +566,32 @@ export default function Booking({ preselectedSpecialistId: _preselectedSpecialis
                     rows={4}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
                     placeholder={t('booking.form.description_placeholder', 'Опишите ситуацию и вопрос, с которым нужна консультация...')}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <EditableText textKey="booking.form.account_password" fallback="Пароль для кабинета *" />
+                  </label>
+                  <input
+                    type="password"
+                    value={formData.accountPassword ?? ''}
+                    onChange={(e) => setFormData({ ...formData, accountPassword: e.target.value })}
+                    placeholder={t('booking.form.account_password_placeholder', 'Введите пароль')}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <EditableText textKey="booking.form.account_password_confirm" fallback="Повторите пароль *" />
+                  </label>
+                  <input
+                    type="password"
+                    value={accountPasswordConfirm}
+                    onChange={(e) => setAccountPasswordConfirm(e.target.value)}
+                    placeholder={t('booking.form.account_password_confirm_placeholder', 'Повторите пароль')}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                    required
                   />
                 </div>
                 <div className="bg-blue-50 rounded-lg p-4">
