@@ -1,26 +1,28 @@
 import { Users, Clock, Award, TrendingUp } from 'lucide-react';
+import { useSiteTexts } from '../lib/siteTexts';
 
 export default function Stats() {
+  const { t } = useSiteTexts();
   const stats = [
     {
       icon: Users,
-      value: '500+',
-      label: 'Довольных клиентов'
+      value: t('stats.1.value', '500+'),
+      label: t('stats.1.label', 'Довольных клиентов')
     },
     {
       icon: Clock,
-      value: '15+',
-      label: 'Лет опыта'
+      value: t('stats.2.value', '15+'),
+      label: t('stats.2.label', 'Лет опыта')
     },
     {
       icon: Award,
-      value: '100% конфиденциально',
-      label: 'Полная защита ваших данных'
+      value: t('stats.3.value', '100% конфиденциально'),
+      label: t('stats.3.label', 'Полная защита ваших данных')
     },
     {
       icon: TrendingUp,
-      value: '85%',
-      label: 'Успешных результатов'
+      value: t('stats.4.value', '85%'),
+      label: t('stats.4.label', 'Успешных результатов')
     }
   ];
 

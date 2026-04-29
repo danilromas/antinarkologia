@@ -1,4 +1,5 @@
 import { Star, Quote } from 'lucide-react';
+import { useSiteTexts } from '../lib/siteTexts';
 
 interface Testimonial {
   name: string;
@@ -40,13 +41,15 @@ const testimonials: Testimonial[] = [
 ];
 
 export default function Testimonials() {
+  const { t } = useSiteTexts();
+
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-gray-50">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Блок доверия</h2>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">{t('testimonials.title', 'Блок доверия')}</h2>
           <p className="text-lg text-gray-600">
-            Прозрачный процесс, уважительный подход и конфиденциальность
+            {t('testimonials.subtitle', 'Прозрачный процесс, уважительный подход и конфиденциальность')}
           </p>
         </div>
 
@@ -62,7 +65,7 @@ export default function Testimonials() {
                   {testimonial.initial}
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
+                  <h4 className="font-semibold text-gray-900">{t(`testimonials.${index + 1}.name`, testimonial.name)}</h4>
                   <div className="flex items-center mt-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />
@@ -70,8 +73,8 @@ export default function Testimonials() {
                   </div>
                 </div>
               </div>
-              <p className="text-gray-700 leading-relaxed mb-4">{testimonial.text}</p>
-              <p className="text-sm text-gray-500">{testimonial.date}</p>
+              <p className="text-gray-700 leading-relaxed mb-4">{t(`testimonials.${index + 1}.text`, testimonial.text)}</p>
+              <p className="text-sm text-gray-500">{t(`testimonials.${index + 1}.date`, testimonial.date)}</p>
             </div>
           ))}
         </div>
@@ -79,7 +82,7 @@ export default function Testimonials() {
         <div className="mt-12 text-center">
           <div className="inline-block bg-blue-50 rounded-full px-8 py-4">
             <p className="text-gray-700">
-              <span className="font-bold text-blue-600 text-2xl">98%</span> клиентов рекомендуют формат консультаций и сопровождения
+              {t('testimonials.recommendation', '98% клиентов рекомендуют формат консультаций и сопровождения')}
             </p>
           </div>
         </div>

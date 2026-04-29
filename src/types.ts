@@ -26,4 +26,6 @@ export interface BookingFormData {
 export interface BookingRequest extends BookingFormData {
   id: string;
   createdAt: string;
+  status?: 'new' | 'in_progress' | 'completed' | 'cancelled';
+  paymentStatus?: 'unpaid' | 'paid';
 }

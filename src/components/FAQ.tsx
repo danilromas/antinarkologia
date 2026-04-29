@@ -1,5 +1,6 @@
 import { useState, ReactNode } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useSiteTexts } from '../lib/siteTexts';
 
 interface FAQItem {
   question: string;
@@ -52,6 +53,7 @@ const faqData: FAQItem[] = [
 ];
 
 export default function FAQ() {
+  const { t } = useSiteTexts();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleQuestion = (index: number) => {
@@ -62,9 +64,9 @@ export default function FAQ() {
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Часто задаваемые вопросы</h2>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">{t('faq.title', 'Часто задаваемые вопросы')}</h2>
           <p className="text-lg text-gray-600">
-            Короткие ответы о формате, стоимости и юридических границах проекта
+            {t('faq.subtitle', 'Короткие ответы о формате, стоимости и юридических границах проекта')}
           </p>
         </div>
         <div className="space-y-4">
@@ -77,7 +79,7 @@ export default function FAQ() {
                 onClick={() => toggleQuestion(index)}
                 className="w-full px-6 py-4 flex justify-between items-center text-left bg-white hover:bg-gray-50 transition-colors"
               >
-                <span className="font-semibold text-gray-900 pr-4">{item.question}</span>
+                <span className="font-semibold text-gray-900 pr-4">{t(`faq.${index + 1}.question`, item.question)}</span>
                 {openIndex === index ? (
                   <ChevronUp className="w-5 h-5 text-blue-600 flex-shrink-0" />
                 ) : (
@@ -86,7 +88,7 @@ export default function FAQ() {
               </button>
               {openIndex === index && (
                 <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                  <div className="text-gray-700 leading-relaxed">{item.answer}</div>
+                  <div className="text-gray-700 leading-relaxed">{typeof item.answer === 'string' ? t(`faq.${index + 1}.answer`, item.answer) : item.answer}</div>
                 </div>
               )}
             </div>

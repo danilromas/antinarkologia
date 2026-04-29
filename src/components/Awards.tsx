@@ -1,43 +1,46 @@
 import { Award, GraduationCap, BookOpen, TrendingUp } from 'lucide-react';
+import { useSiteTexts } from '../lib/siteTexts';
 
 export default function Awards() {
+  const { t } = useSiteTexts();
+
   const achievements = [
     {
       icon: Award,
-      title: 'Специалисты высшей категории',
-      description: 'Команда с большим практическим опытом работы в сложных случаях'
+      title: t('awards.achievement.1.title', 'Специалисты высшей категории'),
+      description: t('awards.achievement.1.text', 'Команда с большим практическим опытом работы в сложных случаях')
     },
     {
       icon: GraduationCap,
-      title: 'Международный опыт',
-      description: 'Практика и обмен опытом с коллегами из США, Канады, Австрии и других стран'
+      title: t('awards.achievement.2.title', 'Международный опыт'),
+      description: t('awards.achievement.2.text', 'Практика и обмен опытом с коллегами из США, Канады, Австрии и других стран')
     },
     {
       icon: BookOpen,
-      title: 'Ключевые проекты в Крыму',
-      description: 'Участие во внедрении программ реабилитации и системной помощи'
+      title: t('awards.achievement.3.title', 'Ключевые проекты в Крыму'),
+      description: t('awards.achievement.3.text', 'Участие во внедрении программ реабилитации и системной помощи')
     },
     {
       icon: TrendingUp,
-      title: 'Образование и ВОЗ-практики',
-      description: 'Работа в образовательных инициативах и проектах, связанных с подходами ВОЗ'
+      title: t('awards.achievement.4.title', 'Образование и ВОЗ-практики'),
+      description: t('awards.achievement.4.text', 'Работа в образовательных инициативах и проектах, связанных с подходами ВОЗ')
     }
   ];
 
   const certificates = [
-    { title: 'Документ о профильной квалификации', year: 'по запросу' },
-    { title: 'Подтверждение участия в международных программах', year: 'по запросу' },
-    { title: 'Материалы образовательных проектов', year: 'по запросу' },
-    { title: 'Подтверждения практического опыта', year: 'по запросу' }
+    { title: t('awards.certificate.1.title', 'Документ о профильной квалификации'), year: t('awards.certificate.1.year', 'по запросу') },
+    { title: t('awards.certificate.2.title', 'Подтверждение участия в международных программах'), year: t('awards.certificate.2.year', 'по запросу') },
+    { title: t('awards.certificate.3.title', 'Материалы образовательных проектов'), year: t('awards.certificate.3.year', 'по запросу') },
+    { title: t('awards.certificate.4.title', 'Подтверждения практического опыта'), year: t('awards.certificate.4.year', 'по запросу') }
   ];
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-blue-50">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Наши достижения</h2>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">{t('awards.title', 'Наши достижения')}</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Факты, которые укрепляют доверие к проекту и команде
+            {t('awards.subtitle', 'Факты, которые укрепляют доверие к проекту и команде')}
           </p>
         </div>
 
@@ -63,7 +66,7 @@ export default function Awards() {
 
         <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
           <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-            Подтверждение компетенций
+            {t('awards.confirmation_title', 'Подтверждение компетенций')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {certificates.map((cert, index) => (
@@ -76,17 +79,17 @@ export default function Awards() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">{cert.title}</h4>
-                  <p className="text-sm text-gray-600">Доступно: {cert.year}</p>
+                  <p className="text-sm text-gray-600">{t('awards.available_prefix', 'Доступно:')} {cert.year}</p>
                 </div>
               </div>
             ))}
           </div>
           <p className="text-center text-sm text-gray-500 mt-8">
-            Подробные подтверждения квалификации предоставляются по запросу
+            {t('awards.footer_note', 'Подробные подтверждения квалификации предоставляются по запросу')}
           </p>
           <div className="mt-6 flex justify-center">
             <button className="px-8 py-3 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-md">
-              узнать больше
+              {t('awards.more_button', 'узнать больше')}
             </button>
           </div>
         </div>

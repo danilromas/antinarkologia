@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X, Shield } from 'lucide-react';
+import EditableText from './EditableText';
 
 interface HeaderProps {
   currentPage: string;
@@ -10,12 +11,12 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { id: 'home', label: 'Главная' },
-    { id: 'about', label: 'О нас' },
-    { id: 'company', label: 'О компании' },
-    { id: 'offer', label: 'Оферта' },
-    { id: 'booking', label: 'Запись' },
-    { id: 'admin', label: 'Админ' }
+    { id: 'home', key: 'header.nav.home', fallback: 'Главная' },
+    { id: 'about', key: 'header.nav.about', fallback: 'О нас' },
+    { id: 'company', key: 'header.nav.company', fallback: 'О компании' },
+    { id: 'offer', key: 'header.nav.offer', fallback: 'Оферта' },
+    { id: 'booking', key: 'header.nav.booking', fallback: 'Запись' },
+    { id: 'admin', key: 'header.nav.admin', fallback: 'Админ' }
   ];
 
   return (
@@ -27,7 +28,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
             onClick={() => onNavigate('home')}
           >
             <Shield className="w-8 h-8 text-blue-600" />
-            <span className="text-xl font-semibold text-gray-900">АНТИНаркология</span>
+            <EditableText textKey="header.brand" fallback="АНТИНаркология" as="span" className="text-xl font-semibold text-gray-900" />
           </div>
 
           <div className="hidden md:flex items-center space-x-8">
@@ -41,14 +42,14 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
                     : 'text-gray-700 hover:text-blue-600'
                 }`}
               >
-                {item.label}
+                <EditableText textKey={item.key} fallback={item.fallback} />
               </button>
             ))}
             <button
               onClick={() => onNavigate('booking')}
               className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
             >
-              Записаться
+              <EditableText textKey="header.cta.book" fallback="Записаться" />
             </button>
           </div>
 
@@ -79,7 +80,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
-                {item.label}
+                <EditableText textKey={item.key} fallback={item.fallback} />
               </button>
             ))}
             <button
@@ -89,7 +90,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
               }}
               className="w-full mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
             >
-              Записаться
+              <EditableText textKey="header.cta.book" fallback="Записаться" />
             </button>
           </div>
         )}
